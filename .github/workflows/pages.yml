@@ -41,7 +41,7 @@ jobs:
       - name: Build the WebAssembly module
         run: |
           blood --version
-          blood build bloodspeak.root -o web/contest.wasm --cdylib --target wasm32-unknown-unknown
+          blood build speak_and_shine.root -o web/contest.wasm --cdylib --target wasm32-unknown-unknown
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
