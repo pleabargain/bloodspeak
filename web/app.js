@@ -1,9 +1,9 @@
-// Bloodspeak web UI. The criteria and the report text come from contest.wasm (Blood).
+// Speak & Shine web UI. The criteria and the report text come from contest.wasm (Blood).
 (function () {
   'use strict';
 
-  var STORE_KEY = 'bloodspeak-draft-v1';
-  var FONT_KEY = 'bloodspeak-font';
+  var STORE_KEY = 'speak-and-shine-draft-v1';
+  var FONT_KEY = 'speak-and-shine-font';
   var ex = null;
   var criteria = [];
 
