@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloodspeak: Toastmasters evaluation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Bloodspeak</h1>
+    <p class="sub">Toastmasters contest evaluation</p>
+  </div>
+  <div class="fontctl" role="group" aria-label="Text size">
+    <button type="button" id="font-down" aria-label="Smaller text">A−</button>
+    <span id="font-val" aria-live="polite">100%</span>
+    <button type="button" id="font-up" aria-label="Bigger text">A+</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Contest</h2>
+    <label for="contest">Contest type</label>
+    <select id="contest"></select>
+    <p id="timing" class="hint"></p>
+
+    <div class="grid">
+      <div>
+        <label for="contestant">Contestant</label>
+        <input id="contestant" type="text" autocomplete="off" placeholder="Speaker name">
+      </div>
+      <div>
+        <label for="evaluator">Evaluator</label>
+        <input id="evaluator" type="text" autocomplete="off" placeholder="Your name">
+      </div>
+      <div>
+        <label for="title">Speech title or topic</label>
+        <input id="title" type="text" autocomplete="off" placeholder="Title or table topic">
+      </div>
+      <div>
+        <label for="date">Date</label>
+        <input id="date" type="date">
+      </div>
+      <div id="test-wrap" hidden>
+        <label for="test">Test speech</label>
+        <input id="test" type="text" autocomplete="off" placeholder="Title or speaker of the test speech">
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Judging criteria</h2>
+    <p class="hint">Match the official Judge's Guide and Ballot. Slide to set the points for each item.</p>
+    <div id="items"></div>
+    <div class="total">Total: <strong id="total">0</strong> / 100</div>
+  </section>
+
+  <section class="card">
+    <h2>Comments</h2>
+    <label for="comments">Overall evaluation</label>
+    <textarea id="comments" rows="5" placeholder="What went well? What can the speaker improve?"></textarea>
+  </section>
+
+  <section class="card">
+    <h2>Evaluation text</h2>
+    <p class="hint" id="saved">Your draft is saved on this device.</p>
+    <textarea id="output" rows="12" readonly aria-label="Generated evaluation text"></textarea>
+    <div class="actions">
+      <button type="button" class="primary" id="share-wa">Share on WhatsApp</button>
+      <button type="button" class="primary" id="share-mail">Share by email</button>
+      <button type="button" id="copy">Copy text</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p class="hint" id="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="foot">
+  Criteria from the Toastmasters International Judge's Guide and Ballot. Logic in Blood WebAssembly.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
