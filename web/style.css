@@ -197,4 +197,7 @@ button {
 
 button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
+.install { background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); font-weight: 700; }
+.install[hidden] { display: none; }
+
 .foot { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 1rem 2rem; overflow-wrap: anywhere; }
