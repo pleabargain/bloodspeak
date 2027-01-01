@@ -11,7 +11,11 @@
 
 * { box-sizing: border-box; }
 
-html { font-size: 16px; }
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
@@ -20,6 +24,7 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .top {
@@ -31,9 +36,13 @@ body {
   padding: 1rem;
   background: var(--accent);
   color: var(--accent-ink);
-  position: sticky;
-  top: 0;
-  z-index: 5;
+  position: static;
+}
+
+/* The header is sticky only when it stays short. With large text it
+   scrolls with the page so it never covers the content. */
+@media (min-width: 48rem) and (min-height: 40rem) {
+  .top { position: sticky; top: 0; z-index: 5; }
 }
 
 .top h1 { margin: 0; font-size: 1.4rem; }
@@ -41,8 +50,10 @@ body {
 
 .fontctl {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
+  max-width: 100%;
   background: rgba(0, 0, 0, 0.18);
   padding: 0.3rem 0.5rem;
   border-radius: var(--radius);
@@ -60,21 +71,27 @@ body {
   cursor: pointer;
 }
 
-.fontctl span { min-width: 3.4rem; text-align: center; font-variant-numeric: tabular-nums; }
+.fontctl span { flex: 1 1 auto; min-width: 0; text-align: center; font-variant-numeric: tabular-nums; }
 
 main {
   max-width: 44rem;
   margin: 0 auto;
   padding: 1rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
+
+/* Grid and flex children may shrink below their content width, so text
+   wraps instead of pushing the page wider than the screen. */
+main > *, .grid > *, .item-head > *, .score-row > * { min-width: 0; }
 
 .card {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1rem;
+  max-width: 100%;
 }
 
 h2 { margin: 0 0 0.6rem; font-size: 1.15rem; }
@@ -86,6 +103,8 @@ input[type="date"],
 select,
 textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   font: inherit;
   color: var(--ink);
   background: #fff;
@@ -121,14 +140,34 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   padding: 0.7rem 0;
 }
 
-.item-head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
-.item-name { font-weight: 600; }
-.item-hint { color: var(--muted); font-size: 0.85rem; }
+.item-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.5rem;
+  align-items: baseline;
+}
+.item-name { font-weight: 600; overflow-wrap: anywhere; }
+.item-hint { color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
 .desc { color: var(--muted); font-size: 0.85rem; margin: 0.15rem 0 0.5rem; }
 
-.score-row { display: flex; align-items: center; gap: 0.7rem; }
-.score-row input[type="range"] { flex: 1; accent-color: var(--accent); min-height: 2rem; }
-.score-val { min-width: 7.5rem; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.score-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; }
+.score-row input[type="range"] {
+  flex: 1 1 8rem;
+  min-width: 0;
+  max-width: 100%;
+  accent-color: var(--accent);
+  min-height: 2rem;
+}
+.score-val {
+  flex: 0 1 auto;
+  margin-left: auto;
+  min-width: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
 
 .item input[type="text"] { margin-top: 0.5rem; min-height: 2.4rem; padding: 0.4rem 0.6rem; }
 
@@ -141,6 +180,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 }
 
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+.actions button { flex: 1 1 auto; }
 
 button {
   font: inherit;
@@ -151,8 +191,10 @@ button {
   color: var(--ink);
   padding: 0.65rem 1rem;
   min-height: 2.75rem;
+  max-width: 100%;
+  white-space: normal;
 }
 
 button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
-.foot { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 1rem 2rem; }
+.foot { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 1rem 2rem; overflow-wrap: anywhere; }
