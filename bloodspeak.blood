@@ -1,0 +1,389 @@
+/// Bloodspeak: Toastmasters contest evaluation logic, compiled to WebAssembly.
+/// The module holds the judging criteria and builds the shareable evaluation text.
+namespace bloodspeak;
+
+pub struct Item {
+    pub group: str
+    pub group_total: u64
+    pub name: str
+    pub hint: str
+    pub desc: str
+    pub max: u64
+    pub very_good: u64
+    pub good: u64
+}
+
+pub struct Contest {
+    pub id: str
+    pub name: str
+    pub timing: str
+    pub test_speech: bool
+    pub items: Vec<Item>
+}
+
+fn item(group: str, group_total: u64, name: str, hint: str, desc: str, max: u64, very_good: u64, good: u64) -> Item {
+    Item {
+        group: group.clone()
+        group_total: group_total
+        name: name.clone()
+        hint: hint.clone()
+        desc: desc.clone()
+        max: max
+        very_good: very_good
+        good: good
+    }
+}
+
+/// The judging criteria from the Toastmasters International Judge's Guide and Ballot.
+pub fn contest_at(idx: u64) -> Contest {
+    let items = Vec.new<Item>()
+    if idx == 1 {
+        items.push(item("Analytical Quality", 40, "Analytical Quality", "Clear, Focused", "The effectiveness of the evaluation. The evaluator carefully analyses the strengths and weaknesses of the speaker's presentation, with clear and logical comments.", 40, 28, 17))
+        items.push(item("Recommendations", 30, "Recommendations", "Positive, Specific, Helpful", "The evaluator offers specific recommendations for improvement that are practical, helpful and positive.", 30, 22, 13))
+        items.push(item("Technique", 15, "Technique", "Sympathetic, Sensitive, Motivational", "The manner in which the evaluator presents the comments and recommendations: sensitive to the speaker, yet inspirational and encouraging.", 15, 11, 6))
+        items.push(item("Summation", 15, "Summation", "Concise, Encouraging", "The conclusion briefly summarises the comments and suggestions, and stays positive and encouraging.", 15, 11, 6))
+        return Contest {
+            id: "evaluation"
+            name: "Evaluation Contest"
+            timing: "2 to 3 minutes. Disqualified under 1:30 or over 3:30. Judged on an evaluation of the test speech."
+            test_speech: true
+            items: items
+        }
+    }
+    if idx == 2 {
+        items.push(item("Content", 55, "Speech Development", "Opening, Body, Close, Organization, Smoothness", "The way the speaker puts ideas together so the audience can understand them. The response has an opening, body and conclusion, with relevant support and smooth delivery.", 30, 23, 17))
+        items.push(item("Content", 55, "Effectiveness", "Logic, Directness, Enthusiasm, Achievement of Purpose, Audience Response", "How the response came across: its logic, directness and enthusiasm, the achievement of the speaker's purpose, and the audience's response.", 25, 18, 11))
+        items.push(item("Delivery", 30, "Physical", "Appearance, Body Language, Speaking Area", "Appearance, body language and use of the speaking area.", 15, 11, 6))
+        items.push(item("Delivery", 30, "Voice", "Flexibility, Volume", "Vocal flexibility and volume.", 15, 11, 6))
+        items.push(item("Language", 15, "Appropriateness", "To Speech Purpose and Audience", "How appropriate the language is to the speech purpose and the audience.", 10, 8, 6))
+        items.push(item("Language", 15, "Correctness", "Grammar, Pronunciation, Word Selection", "Grammar, pronunciation and word selection.", 5, 4, 3))
+        return Contest {
+            id: "table-topics"
+            name: "Table Topics Contest"
+            timing: "1 to 2 minutes. Disqualified under 1:00 or over 2:30."
+            test_speech: false
+            items: items
+        }
+    }
+    if idx == 3 {
+        items.push(item("Content", 55, "Speech Development", "Structure, Organization, Support Material", "The way the speaker puts ideas together so the audience can understand them: an opening, body and conclusion, with relevant support material.", 15, 12, 10))
+        items.push(item("Content", 55, "Effectiveness", "Achievement of Purpose, Interest, Reception", "Did the speech achieve its humorous purpose and hold the audience's interest?", 10, 8, 6))
+        items.push(item("Content", 55, "Speech Value", "Ideas, Logic, Original Thought", "The speaker's message: ideas, logic and original thought.", 15, 12, 10))
+        items.push(item("Content", 55, "Audience Response", "Attentiveness, Laughter, Interest, Reception", "How the audience responded: attentiveness, laughter, interest and reception.", 15, 12, 10))
+        items.push(item("Delivery", 30, "Physical", "Appearance, Body Language, Speaking Area", "Appearance, body language and use of the speaking area.", 10, 8, 6))
+        items.push(item("Delivery", 30, "Voice", "Flexibility, Volume", "Vocal flexibility and volume.", 10, 8, 6))
+        items.push(item("Delivery", 30, "Manner", "Directness, Assurance, Enthusiasm", "Directness, assurance and enthusiasm.", 10, 8, 6))
+        items.push(item("Language", 15, "Appropriateness", "To Speech Purpose and Audience", "How appropriate the language is to the speech purpose and the audience.", 10, 8, 6))
+        items.push(item("Language", 15, "Correctness", "Grammar, Pronunciation, Word Selection", "Grammar, pronunciation and word selection.", 5, 4, 3))
+        return Contest {
+            id: "humorous"
+            name: "Humorous Speech Contest"
+            timing: "5 to 7 minutes. Disqualified under 4:30 or over 7:30. The speech must be thematic, not a monologue."
+            test_speech: false
+            items: items
+        }
+    }
+    items.push(item("Content", 50, "Speech Development", "Structure, Organization, Support Material", "The way the speaker puts ideas together so the audience can understand them: an opening, body and conclusion, with relevant support material.", 15, 11, 6))
+    items.push(item("Content", 50, "Effectiveness", "Clear Purpose, Achievement of Purpose, Relevance", "How clearly the speaker achieved the purpose of the speech, and how relevant it was to the audience.", 10, 7, 4))
+    items.push(item("Content", 50, "Speech Value", "Ideas, Logic, Original Thought", "The speaker's message: ideas, logic and original thought.", 25, 17, 9))
+    items.push(item("Delivery", 30, "Physical", "Appearance, Body Language, Speaking Area", "Appearance, body language and use of the speaking area.", 10, 7, 4))
+    items.push(item("Delivery", 30, "Voice", "Flexibility, Volume", "Vocal flexibility and volume.", 10, 7, 4))
+    items.push(item("Delivery", 30, "Manner", "Directness, Assurance, Enthusiasm", "Directness, assurance and enthusiasm.", 10, 7, 4))
+    items.push(item("Language", 20, "Appropriateness", "To Speech Purpose, and Audience", "How appropriate the language is to the speech purpose and the audience.", 10, 7, 4))
+    items.push(item("Language", 20, "Correctness", "Grammar, Pronunciation, Word Selection", "Grammar, pronunciation and word selection.", 10, 7, 4))
+    Contest {
+        id: "international"
+        name: "International Speech Contest"
+        timing: "5 to 7 minutes. Disqualified under 4:30 or over 7:30."
+        test_speech: false
+        items: items
+    }
+}
+
+/// Band label for one score: Excellent, Very Good, Good or Fair.
+pub fn label(score: u64, max: u64, very_good: u64, good: u64) -> str {
+    if score >= max {
+        "Excellent"
+    } else if score >= very_good {
+        "Very Good"
+    } else if score >= good {
+        "Good"
+    } else {
+        "Fair"
+    }
+}
+
+fn push_escaped(mut out: str, s: str) {
+    for c in s.chars() {
+        let u: u32 = c
+        if u == 34 {
+            out.push("\\\"")
+        } else if u == 92 {
+            out.push("\\\\")
+        } else if u == 10 {
+            out.push("\\n")
+        } else if u == 13 {
+            out.push("")
+        } else {
+            std.text.push_char(mut out, c)
+        }
+    }
+}
+
+fn push_u(mut out: str, n: u64) {
+    std.text.push_u64(mut out, n)
+}
+
+/// JSON description of every contest and its criteria, for the web form.
+pub fn criteria_json() -> str {
+    let out: str = ""
+    out.push("{\"contests\":[")
+    let ci: u64 = 0
+    while ci < 4 {
+        let c = contest_at(ci)
+        if ci > 0 {
+            out.push(",")
+        }
+        out.push("{\"id\":\"")
+        push_escaped(mut out, c.id)
+        out.push("\",\"name\":\"")
+        push_escaped(mut out, c.name)
+        out.push("\",\"timing\":\"")
+        push_escaped(mut out, c.timing)
+        out.push("\",\"testSpeech\":")
+        if c.test_speech {
+            out.push("true")
+        } else {
+            out.push("false")
+        }
+        out.push(",\"items\":[")
+        let ii: u64 = 0
+        for it in c.items {
+            if ii > 0 {
+                out.push(",")
+            }
+            out.push("{\"group\":\"")
+            push_escaped(mut out, it.group)
+            out.push("\",\"groupTotal\":")
+            push_u(mut out, it.group_total)
+            out.push(",\"name\":\"")
+            push_escaped(mut out, it.name)
+            out.push("\",\"hint\":\"")
+            push_escaped(mut out, it.hint)
+            out.push("\",\"desc\":\"")
+            push_escaped(mut out, it.desc)
+            out.push("\",\"max\":")
+            push_u(mut out, it.max)
+            out.push(",\"veryGood\":")
+            push_u(mut out, it.very_good)
+            out.push(",\"good\":")
+            push_u(mut out, it.good)
+            out.push("}")
+            ii += 1
+        }
+        out.push("]}")
+        ci += 1
+    }
+    out.push("]}")
+    out
+}
+
+/// Build the shareable evaluation text from a line-based request:
+///   contest=N, contestant=, evaluator=, title=, date=, test=, scores=a,b,c,
+///   notes=n1~|~n2, comments= (rest of the text, may contain newlines).
+pub fn report(input: str) -> str {
+    let contest_idx: u64 = 0
+    let contestant: str = ""
+    let evaluator: str = ""
+    let title: str = ""
+    let date: str = ""
+    let test_title: str = ""
+    let comments: str = ""
+    let scores = Vec.new<u64>()
+    let notes = Vec.new<str>()
+    let in_comments = false
+    for raw in input.lines() {
+        let line = raw.clone()
+        if in_comments {
+            comments.push("\n")
+            comments.push(line)
+        } else if line.starts_with("contest=") {
+            contest_idx = std.num.parse_u64(line["contest=".len..]) ?? 0
+        } else if line.starts_with("contestant=") {
+            contestant.push(line["contestant=".len..])
+        } else if line.starts_with("evaluator=") {
+            evaluator.push(line["evaluator=".len..])
+        } else if line.starts_with("title=") {
+            title.push(line["title=".len..])
+        } else if line.starts_with("date=") {
+            date.push(line["date=".len..])
+        } else if line.starts_with("test=") {
+            test_title.push(line["test=".len..])
+        } else if line.starts_with("scores=") {
+            let rest = line["scores=".len..].clone()
+            for part in rest.split(",") {
+                let t = part.trim()
+                if !t.is_empty() {
+                    scores.push(std.num.parse_u64(t) ?? 0)
+                }
+            }
+        } else if line.starts_with("notes=") {
+            let rest = line["notes=".len..].clone()
+            for part in rest.split("~|~") {
+                notes.push(part.trim().clone())
+            }
+        } else if line.starts_with("comments=") {
+            comments.push(line["comments=".len..])
+            in_comments = true
+        }
+    }
+    let c = contest_at(contest_idx)
+    let out: str = ""
+    out.push("TOASTMASTERS CONTEST EVALUATION\n")
+    out.push("Contest: ")
+    out.push(c.name)
+    out.push("\n")
+    if !date.is_empty() {
+        out.push("Date: ")
+        out.push(date)
+        out.push("\n")
+    }
+    if !contestant.is_empty() {
+        out.push("Contestant: ")
+        out.push(contestant)
+        out.push("\n")
+    }
+    if !evaluator.is_empty() {
+        out.push("Evaluator: ")
+        out.push(evaluator)
+        out.push("\n")
+    }
+    if !title.is_empty() {
+        out.push("Speech: ")
+        out.push(title)
+        out.push("\n")
+    }
+    if !test_title.is_empty() {
+        out.push("Test speech: ")
+        out.push(test_title)
+        out.push("\n")
+    }
+    out.push("\nSCORES\n")
+    let timing: str = c.timing
+    let last_group: str = ""
+    let total: u64 = 0
+    let i: u64 = 0
+    for it in c.items {
+        let s = scores.get(i) ?? 0
+        if s > it.max {
+            s = it.max
+        }
+        total += s
+        if it.group != last_group {
+            last_group = it.group.clone()
+            out.push(it.group)
+            out.push(" (")
+            push_u(mut out, it.group_total)
+            out.push(")\n")
+        }
+        out.push("  ")
+        out.push(it.name)
+        out.push(": ")
+        push_u(mut out, s)
+        out.push(" / ")
+        push_u(mut out, it.max)
+        out.push(" (")
+        out.push(label(s, it.max, it.very_good, it.good))
+        out.push(")\n")
+        if i < notes.len() {
+            if notes.get_view(i) is .Some(n) {
+                if !n.is_empty() {
+                    out.push("    Note: ")
+                    out.push(n.to_owned())
+                    out.push("\n")
+                }
+            }
+        }
+        i += 1
+    }
+    out.push("\nTOTAL SCORE: ")
+    push_u(mut out, total)
+    out.push(" / 100\n")
+    out.push("Timing: ")
+    out.push(timing)
+    out.push("\n")
+    if !comments.is_empty() {
+        out.push("\nCOMMENTS\n")
+        out.push(comments)
+        out.push("\n")
+    }
+    out
+}
+
+/// Entry point: "criteria" returns the criteria JSON, anything else builds a report.
+pub fn handle(input: str) -> str {
+    if input.trim().starts_with("criteria") {
+        criteria_json()
+    } else {
+        report(input)
+    }
+}
+
+@export("b_request")
+pub fn request(input: [u8], mut out: [u8]) -> i32 {
+    let text = std.text.from_utf8_slice(input) ?? ""
+    let result = handle(text)
+    if result.len() > out.len() {
+        return 0 - result.len().to_i32()
+    }
+    let i: u64 = 0
+    while i < result.len() {
+        out[i] = std.text.byte(result, i)
+        i += 1
+    }
+    result.len().to_i32()
+}
+
+@export("b_root")
+pub fn root(flag: u32) -> u32 {
+    flag
+}
+
+test "label bands" {
+    assert label(15, 15, 11, 6) == "Excellent"
+    assert label(12, 15, 11, 6) == "Very Good"
+    assert label(8, 15, 11, 6) == "Good"
+    assert label(2, 15, 11, 6) == "Fair"
+}
+
+test "criteria totals are 100" {
+    let i: u64 = 0
+    while i < 4 {
+        let c = contest_at(i)
+        let sum: u64 = 0
+        for it in c.items {
+            sum += it.max
+        }
+        assert sum == 100
+        i += 1
+    }
+}
+
+test "report builds text" {
+    let req = "contest=0\ncontestant=Jane Doe\nevaluator=Sam Lee\ntitle=My Speech\ndate=2027-01-01\nscores=15,10,20,9,8,9,9,8\nnotes=Great opening~|~Clear purpose\ncomments=A strong speech.\nWell done."
+    let r = report(req)
+    assert r.contains("Contestant: Jane Doe")
+    assert r.contains("Speech Development: 15 / 15 (Excellent)")
+    assert r.contains("TOTAL SCORE: 88 / 100")
+    assert r.contains("Note: Great opening")
+    assert r.contains("A strong speech.\nWell done.")
+}
+
+test "criteria json lists contests" {
+    let j = criteria_json()
+    assert j.contains("International Speech Contest")
+    assert j.contains("Evaluation Contest")
+    assert j.contains("Table Topics Contest")
+    assert j.contains("Humorous Speech Contest")
+    assert j.contains("\"max\":40")
+}
