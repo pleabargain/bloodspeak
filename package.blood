@@ -1,0 +1,7 @@
+Package {
+    name: "bloodspeak"
+    version: "0.1.0"
+    entry: "bloodspeak.root"
+    caps: []
+    ffi: Ffi { symbols: ["b_*"] }
+}
